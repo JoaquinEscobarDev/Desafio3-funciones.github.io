@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafío 3 - Funciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #d3f9d8 0%, #a8e6cf 100%);
+      color: #333;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin: 0;
+      color: #2c3e50;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      text-decoration: none;
+      color: #333;
+      transform: scale(1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      background: #f9fff9;
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin: 10px 0 8px;
+      color: #2c3e50;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    footer a {
+      color: #2c3e50;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      .card h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧩 Desafío 3 - Funciones</h1>
+    <p>Visualizador de los ejercicios del módulo de JavaScript — Desafío Latam</p>
+  </header>
+
+  <main>
+    <a class="card" href="funcion.js" target="_blank">
+      <h2>1️⃣ Función de expresión</h2>
+      <p>Transforma una función tradicional en una expresión de función.</p>
+    </a>
+
+    <a class="card" href="arrow.js" target="_blank">
+      <h2>2️⃣ Arrow Function</h2>
+      <p>Convierte una función a formato arrow de una sola línea.</p>
+    </a>
+
+    <a class="card" href="pintar.html" target="_blank">
+      <h2>3️⃣ Pintar con Función</h2>
+      <p>Interactúa con un div que cambia de color al hacer clic.</p>
+    </a>
+
+    <a class="card" href="colores.html" target="_blank">
+      <h2>4️⃣ Cuatro Colores</h2>
+      <p>Explora la página con eventos, colores y animaciones dinámicas.</p>
+    </a>
+  </main>
+
+  <footer>
+    <p>Desarrollado por <strong>Joaquín Escobar</strong> — <a href="https://github.com/">GitHub</a></p>
+  </footer>
+</body>
+</html>
