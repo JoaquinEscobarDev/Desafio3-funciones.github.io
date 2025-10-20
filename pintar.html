@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pintar con Funciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    }
+
+    #ele1 {
+      background: white;
+      color: #333;
+      padding: 40px 60px;
+      border-radius: 20px;
+      font-size: 1.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transform: scale(1);
+    }
+
+    #ele1:hover {
+      transform: scale(1.05);
+      background: #f0f0f0;
+    }
+
+    @media (max-width: 600px) {
+      #ele1 {
+        font-size: 1.4rem;
+        padding: 30px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="ele1">Haz clic aquí</div>
+  <script src="js/script.js"></script>
+</body>
+</html>

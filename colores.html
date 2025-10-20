@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafío 4 Colores</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 10px 0 30px;
+      color: #333;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .cuadro {
+      height: 180px;
+      border-radius: 20px;
+      border: 3px solid rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .cuadro:hover {
+      transform: scale(1.05);
+    }
+
+    #key {
+      width: 200px;
+      height: 200px;
+      border: 3px solid black;
+      border-radius: 20px;
+      margin-top: 40px;
+      background-color: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 600;
+      color: #333;
+      transition: background-color 0.4s ease, transform 0.3s ease;
+    }
+
+    #key:hover {
+      transform: rotate(2deg);
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #key {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Interactúa con los Colores</h1>
+
+  <div class="grid">
+    <div id="azul" class="cuadro" style="background-color: blue;"></div>
+    <div id="rojo" class="cuadro" style="background-color: red;"></div>
+    <div id="verde" class="cuadro" style="background-color: green;"></div>
+    <div id="amarillo" class="cuadro" style="background-color: yellow;"></div>
+  </div>
+
+  <div id="key">Presiona A, S o D</div>
+
+  <script>
+    // Cambiar color al hacer click en los cuadros
+    const cuadros = document.querySelectorAll('.cuadro');
+    cuadros.forEach(cuadro => {
+      cuadro.addEventListener('click', () => {
+        cuadro.style.backgroundColor = 'black';
+        cuadro.style.transform = 'scale(0.95)';
+        setTimeout(() => cuadro.style.transform = 'scale(1)', 150);
+      });
+    });
+
+    // Color global actual
+    let colorGlobal = '';
+
+    document.addEventListener('keydown', function(event) {
+      const keyDiv = document.getElementById('key');
+
+      if (event.key === 'a') {
+        colorGlobal = 'pink';
+        keyDiv.style.backgroundColor = colorGlobal;
+        keyDiv.textContent = 'Color: Rosado';
+      } else if (event.key === 's') {
+        colorGlobal = 'orange';
+        keyDiv.style.backgroundColor = colorGlobal;
+        keyDiv.textContent = 'Color: Naranjo';
+      } else if (event.key === 'd') {
+        colorGlobal = 'skyblue';
+        keyDiv.style.backgroundColor = colorGlobal;
+        keyDiv.textContent = 'Color: Celeste';
+      } else if (event.key === 'q') {
+        crearDiv('purple');
+      } else if (event.key === 'w') {
+        crearDiv('gray');
+      } else if (event.key === 'e') {
+        crearDiv('brown');
+      }
+    });
+
+    function crearDiv(color) {
+      const nuevoDiv = document.createElement('div');
+      nuevoDiv.style.width = '200px';
+      nuevoDiv.style.height = '200px';
+      nuevoDiv.style.borderRadius = '20px';
+      nuevoDiv.style.marginTop = '20px';
+      nuevoDiv.style.border = '3px solid black';
+      nuevoDiv.style.backgroundColor = color;
+      nuevoDiv.style.transition = 'transform 0.3s ease, background-color 0.3s ease';
+      nuevoDiv.classList.add('cuadroExtra');
+
+      document.body.appendChild(nuevoDiv);
+
+      // Animación de aparición
+      nuevoDiv.animate(
+        [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
+        { duration: 400, easing: 'ease-out' }
+      );
+    }
+  </script>
+</body>
+</html>
